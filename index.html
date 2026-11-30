@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="Practicá el final oral de Inglés Técnico I con preguntas en voz alta y ejercicios de pronunciación.">
+  <title>Inglés en voz · Práctica oral</title>
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Inglés en voz, inicio">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Inglés <strong>en voz</strong></span>
+      </a>
+      <span class="exam-tag">Inglés Técnico I <span aria-hidden="true">/</span> Final 26–27</span>
+    </div>
+  </header>
+  <main class="layout">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">Desarrollo de software</p>
+        <h1>Práctica oral</h1>
+        <p class="intro">Escuchá, respondé y practicá cómo decirlo.</p>
+      </div>
+      <div class="modes" role="group" aria-label="Modo de práctica">
+        <button type="button" id="guided-mode" aria-pressed="true"><span data-icon="book"></span> Estudio guiado</button>
+        <button type="button" id="exam-mode" aria-pressed="false"><span data-icon="exam"></span> Simulacro</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Preguntas del examen">
+        <div class="side-heading">
+          <h2>Preguntas</h2>
+          <span id="progress-count">0 de 7</span>
+        </div>
+        <progress id="progress" aria-label="Preguntas practicadas" max="7" value="0"></progress>
+        <nav id="lessons" aria-label="Elegir pregunta"></nav>
+      </aside>
+      <div class="lesson-area">
+        <section class="question-card" aria-labelledby="question-heading">
+          <div class="question-top">
+            <div class="teacher">
+              <div class="teacher-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <div><p class="teacher-name">Tu profe de inglés</p><p id="question-number" class="teacher-meta">Pregunta 1 de 7</p></div>
+            </div>
+            <div class="question-controls">
+              <button type="button" id="speak-question" class="button light"><span data-icon="speaker"></span><span>Escuchar</span></button>
+              <button type="button" id="slow-question" class="button outline"><span data-icon="slow"></span><span>Lento</span></button>
+            </div>
+          </div>
+          <h2 class="sr-only" id="question-heading">Pregunta del profesor</h2>
+          <div class="question-steps" id="question-steps" role="group" aria-label="Preguntas del equipo" hidden></div>
+          <div class="question-content" id="question-content"></div>
+          <details class="picture" id="picture" hidden>
+            <summary><span data-icon="image"></span><span id="picture-title"></span></summary>
+            <img id="picture-img" alt="">
+          </details>
+          <details class="question-overview" id="question-overview" hidden>
+            <summary>Pregunta general del examen</summary>
+            <div id="overview-content"></div>
+          </details>
+        </section>
+        <section class="voice-card" aria-labelledby="voice-heading">
+          <div class="voice-main">
+            <div class="mic-symbol" aria-hidden="true" data-icon="mic"></div>
+            <div class="voice-copy">
+              <h2 id="voice-heading">Tu turno</h2>
+              <p id="voice-hint">Respondé en inglés con el micrófono.</p>
+            </div>
+            <button type="button" class="button primary mic-button" id="speak-answer"><span data-icon="mic"></span><span>Responder por voz</span></button>
+          </div>
+          <p id="status" role="status" class="status" hidden></p>
+          <div class="feedback" id="transcript" hidden></div>
+          <div class="feedback" id="feedback" hidden></div>
+          <details class="voice-help">
+            <summary><span data-icon="help"></span> Ayuda de voz</summary>
+            <p>Permití el acceso al micrófono. El navegador puede usar su servicio de reconocimiento de voz. La web guarda el progreso en este dispositivo.</p>
+            <p>Con el micrófono activo podés decir “Repeat question”, “Next question”, “Show answer” o “Speak slowly”.</p>
+          </details>
+        </section>
+        <section class="study-card" aria-labelledby="study-heading">
+          <div class="card-heading">
+            <div><p class="eyebrow" id="lesson-focus"></p><h2 id="study-heading">Respuesta modelo</h2></div>
+            <button type="button" class="button secondary" id="speak-model"><span data-icon="speaker"></span> Escuchar modelo</button>
+            <button type="button" class="button secondary" id="toggle-model" aria-expanded="false" aria-controls="model-wrap" hidden><span data-icon="eye"></span> Mostrar modelo</button>
+          </div>
+          <div id="model-wrap"><div id="model-content"></div><p class="pron-help">Las mayúsculas marcan el acento. «Dh» y «th» se dicen con la lengua suavemente entre los dientes.</p></div>
+        </section>
+        <details class="study-card targets" id="targets">
+          <summary><span data-icon="sound"></span><span>Palabras para practicar</span><span class="chevron" data-icon="down"></span></summary>
+          <div id="target-content"></div>
+        </details>
+        <div class="pagination">
+          <button type="button" class="button secondary" id="previous">Anterior</button>
+          <button type="button" class="button primary" id="next">Siguiente pregunta</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <button type="button" class="button light playback-control" id="toggle-playback" hidden>
+    <span data-icon="pause"></span><span id="playback-label">Pausar</span>
+  </button>
+</body>
+</html>
