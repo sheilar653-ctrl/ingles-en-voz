@@ -65,6 +65,23 @@
             <div id="overview-content"></div>
           </details>
         </section>
+        <aside class="study-panel" aria-label="Material de práctica">
+          <section class="study-card model-card" aria-labelledby="study-heading">
+            <div class="card-heading">
+              <div><p class="eyebrow" id="lesson-focus"></p><h2 id="study-heading">Respuesta modelo</h2></div>
+              <button type="button" class="button secondary" id="speak-model"><span data-icon="speaker"></span> Escuchar modelo</button>
+              <button type="button" class="button secondary" id="toggle-model" aria-expanded="false" aria-controls="model-wrap" hidden><span data-icon="eye"></span> Mostrar modelo</button>
+            </div>
+            <div id="model-wrap" tabindex="0" role="region" aria-labelledby="study-heading">
+              <div id="model-content"></div>
+              <p class="pron-help">Las mayúsculas marcan el acento. «Dh» y «th» se dicen con la lengua suavemente entre los dientes.</p>
+            </div>
+          </section>
+          <details class="study-card targets" id="targets">
+            <summary><span data-icon="sound"></span><span>Palabras para practicar</span><span class="chevron" data-icon="down"></span></summary>
+            <div id="target-content"></div>
+          </details>
+        </aside>
         <section class="voice-card" aria-labelledby="voice-heading">
           <div class="voice-main">
             <div class="mic-symbol" aria-hidden="true" data-icon="mic"></div>
@@ -83,18 +100,6 @@
             <p>Con el micrófono activo podés decir “Repeat question”, “Next question”, “Show answer” o “Speak slowly”.</p>
           </details>
         </section>
-        <section class="study-card" aria-labelledby="study-heading">
-          <div class="card-heading">
-            <div><p class="eyebrow" id="lesson-focus"></p><h2 id="study-heading">Respuesta modelo</h2></div>
-            <button type="button" class="button secondary" id="speak-model"><span data-icon="speaker"></span> Escuchar modelo</button>
-            <button type="button" class="button secondary" id="toggle-model" aria-expanded="false" aria-controls="model-wrap" hidden><span data-icon="eye"></span> Mostrar modelo</button>
-          </div>
-          <div id="model-wrap"><div id="model-content"></div><p class="pron-help">Las mayúsculas marcan el acento. «Dh» y «th» se dicen con la lengua suavemente entre los dientes.</p></div>
-        </section>
-        <details class="study-card targets" id="targets">
-          <summary><span data-icon="sound"></span><span>Palabras para practicar</span><span class="chevron" data-icon="down"></span></summary>
-          <div id="target-content"></div>
-        </details>
         <div class="pagination">
           <button type="button" class="button secondary" id="previous">Anterior</button>
           <button type="button" class="button primary" id="next">Siguiente pregunta</button>

@@ -34,6 +34,8 @@ const slowRate = .71;
 const progressKey = "ingles-en-voz-progress-v1";
 const voiceCard = document.querySelector(".voice-card");
 const questionCard = document.querySelector(".question-card");
+const lessonArea = document.querySelector(".lesson-area");
+const studyPanel = document.querySelector(".study-panel");
 const translationHeaders = ["En inglés", "Pronunciación", "En español"];
 const translatorOptions = { sourceLanguage: "en", targetLanguage: "es" };
 let translator;
@@ -166,6 +168,12 @@ function currentExercise() {
   return lesson.turns?.[turnIndex] || lesson;
 }
 
+function measureStudyPanel() {
+  const offset = Math.round(lessonArea.getBoundingClientRect().top + window.scrollY);
+  studyPanel.style.setProperty("--study-offset", offset + "px");
+  voiceCard.style.setProperty("--study-height", studyPanel.offsetHeight + "px");
+}
+
 function renderQuestionSteps(turns) {
   const steps = $("question-steps");
   steps.replaceChildren();
@@ -195,6 +203,7 @@ function renderLesson() {
   renderQuestionSteps(lesson.turns);
   $("question-content").replaceChildren(translationTable([exercise.question]));
   $("model-content").replaceChildren(translationTable(exercise.model, { audio: true }));
+  $("model-wrap").scrollTop = 0;
   $("target-content").replaceChildren(translationTable(exercise.targets, { audio: true, practice: true }));
   $("question-overview").hidden = !lesson.turns;
   $("question-overview").open = false;
@@ -234,7 +243,9 @@ function selectLesson(index, { turn = 0, speakOut = false, reveal = false } = {}
   renderLesson();
   const turnHash = turnIndex ? "-" + (turnIndex + 1) : "";
   history.replaceState(null, "", "#pregunta-" + (index + 1) + turnHash);
-  if (reveal && window.matchMedia("(max-width: 740px)").matches) questionCard.scrollIntoView({ block: "start" });
+  if (reveal && (window.matchMedia("(max-width: 740px)").matches || questionCard.getBoundingClientRect().top < 0)) {
+    questionCard.scrollIntoView({ block: "start" });
+  }
   if (speakOut) speak(currentExercise().question[0]);
 }
 
@@ -588,10 +599,23 @@ function clearTranscript() {
   delete transcript.dataset.text;
 }
 
+function transcriptPosition(frame) {
+  if (!frame || frame.scrollHeight - frame.clientHeight - frame.scrollTop <= 16) return null;
+  return frame.scrollTop;
+}
+
+function restoreTranscriptPositions(frames, positions) {
+  frames.forEach((frame, index) => { frame.scrollTop = positions[index] ?? frame.scrollHeight; });
+}
+
 function renderTranscript(text, { final = false, target } = {}) {
   const transcript = $("transcript");
   if (!final && transcript.dataset.text === text) return;
   transcript.dataset.text = text;
+  const positions = [
+    transcript.querySelector(":scope > .table-frame"),
+    transcript.querySelector(".spoken-words > .table-frame"),
+  ].map(transcriptPosition);
   const exercise = currentExercise();
   const exact = final && exactTranscript(text, exercise);
   const coached = lessonIndex === 0 && !target ? coachIntroduction(text) : { names: new Set() };
@@ -604,12 +628,17 @@ function renderTranscript(text, { final = false, target } = {}) {
   details.append(element("summary", "", "Palabra por palabra"), guide);
   transcript.replaceChildren(element("h3", "", "Lo que entendí"), summary, details);
   transcript.hidden = false;
+  const frames = [summary, guide];
+  restoreTranscriptPositions(frames, positions);
 
   if (final && !exact && !coached.spanish) fillFreeTranslation(spanish, text);
   const cells = guide.querySelectorAll("tbody td:nth-child(2)");
   respellWords(words).then((spellings) => {
+    if (!summary.isConnected) return;
+    const currentPositions = frames.map(transcriptPosition);
     spellings.forEach((spelling, index) => { cells[index].textContent = spelling; });
     if (!exact) pronunciation.textContent = spellings.join(" ") || "—";
+    restoreTranscriptPositions(frames, currentPositions);
   });
   if (final && coached.suggestion && normalize(coached.suggestion) !== normalize(text)) {
     const suggestion = element("div", "suggested-phrase");
@@ -675,6 +704,12 @@ if (lessons[requestedLesson]) {
   if (lessons[lessonIndex].turns?.[requestedTurn]) turnIndex = requestedTurn;
 }
 renderLesson();
+measureStudyPanel();
+const studyObserver = new ResizeObserver(measureStudyPanel);
+for (const area of [studyPanel, document.querySelector(".heading"), $("lessons").closest(".sidebar")]) {
+  studyObserver.observe(area);
+}
+window.addEventListener("resize", measureStudyPanel);
 
 $("guided-mode").addEventListener("click", () => setMode(false));
 $("exam-mode").addEventListener("click", () => setMode(true));
