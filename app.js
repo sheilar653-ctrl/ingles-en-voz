@@ -36,6 +36,8 @@ const voiceCard = document.querySelector(".voice-card");
 const questionCard = document.querySelector(".question-card");
 const lessonArea = document.querySelector(".lesson-area");
 const studyPanel = document.querySelector(".study-panel");
+const interview = $("entrevista");
+const interviewVideo = $("interview-video");
 const translationHeaders = ["En inglés", "Pronunciación", "En español"];
 const translatorOptions = { sourceLanguage: "en", targetLanguage: "es" };
 let translator;
@@ -47,6 +49,7 @@ let modelVisible = true;
 let activeTarget;
 let session;
 let playback;
+let interviewReturnHash = "";
 const completed = new Set();
 const voiceCommands = new Set(["repeat question", "next question", "show answer", "speak slowly"]);
 
@@ -315,6 +318,18 @@ function stopSpeaking() {
   playback = undefined;
   current.stop();
   updatePlayback(current.origin);
+}
+
+function showInterview(autoplay = false) {
+  if (interview.open) return;
+  cancelListening();
+  stopSpeaking();
+  if (location.hash !== "#entrevista") {
+    interviewReturnHash = location.hash;
+    history.replaceState(null, "", "#entrevista");
+  }
+  interview.showModal();
+  if (autoplay) interviewVideo.play().catch(() => {});
 }
 
 function speak(text, { rate = teacherRate, lang = "en-US" } = {}) {
@@ -721,4 +736,17 @@ $("toggle-model").addEventListener("click", () => { showModel(); $("speak-model"
 $("speak-answer").addEventListener("click", startListening);
 $("previous").addEventListener("click", goPrevious);
 $("next").addEventListener("click", () => goNext());
-window.addEventListener("pagehide", () => { cancelListening(); stopSpeaking(); });
+$("watch-interview").addEventListener("click", () => showInterview(true));
+interview.addEventListener("close", () => {
+  interviewVideo.pause();
+  if (location.hash === "#entrevista") {
+    history.replaceState(null, "", interviewReturnHash || location.pathname + location.search);
+  }
+  interviewReturnHash = "";
+});
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#entrevista") showInterview();
+  else if (interview.open) interview.close();
+});
+window.addEventListener("pagehide", () => { cancelListening(); stopSpeaking(); interviewVideo.pause(); });
+if (location.hash === "#entrevista") showInterview();

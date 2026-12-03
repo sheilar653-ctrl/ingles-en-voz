@@ -7,8 +7,8 @@
   <meta name="description" content="Practicá el final oral de Inglés Técnico I con preguntas en voz alta y ejercicios de pronunciación.">
   <title>Inglés en voz · Práctica oral</title>
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=entrevista">
+  <script type="module" src="app.js?v=entrevista"></script>
 </head>
 <body>
   <header class="site-header">
@@ -27,9 +27,12 @@
         <h1>Práctica oral</h1>
         <p class="intro">Escuchá, respondé y practicá cómo decirlo.</p>
       </div>
-      <div class="modes" role="group" aria-label="Modo de práctica">
-        <button type="button" id="guided-mode" aria-pressed="true"><span data-icon="book"></span> Estudio guiado</button>
-        <button type="button" id="exam-mode" aria-pressed="false"><span data-icon="exam"></span> Simulacro</button>
+      <div class="heading-actions">
+        <div class="modes" role="group" aria-label="Modo de práctica">
+          <button type="button" id="guided-mode" aria-pressed="true"><span data-icon="book"></span> Estudio guiado</button>
+          <button type="button" id="exam-mode" aria-pressed="false"><span data-icon="exam"></span> Simulacro</button>
+        </div>
+        <button type="button" id="watch-interview" class="button primary" aria-haspopup="dialog"><span data-icon="play"></span> Ver entrevista</button>
       </div>
     </div>
     <div class="workspace">
@@ -107,6 +110,21 @@
       </div>
     </div>
   </main>
+  <dialog id="entrevista" class="interview-dialog" aria-labelledby="interview-heading" aria-describedby="interview-description">
+    <div class="interview-header">
+      <h2 id="interview-heading">Entrevista oral animada</h2>
+      <form method="dialog">
+        <button type="submit" class="button secondary">Cerrar</button>
+      </form>
+    </div>
+    <video id="interview-video" aria-labelledby="interview-heading" poster="media/entrevista-portada.jpg" controls playsinline preload="none">
+      <source src="media/entrevista-oral.mp4" type="video/mp4">
+    </video>
+    <div class="interview-details">
+      <p id="interview-description">2 min 39 s · Audio en inglés · Subtítulos en inglés y español</p>
+      <a href="media/entrevista-oral.mp4" target="_blank" rel="noopener">Abrir el MP4</a>
+    </div>
+  </dialog>
   <button type="button" class="button light playback-control" id="toggle-playback" hidden>
     <span data-icon="pause"></span><span id="playback-label">Pausar</span>
   </button>
